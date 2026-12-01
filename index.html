@@ -29,10 +29,12 @@
 
     /* CONTENEDOR PRINCIPAL
        Centra el contenido y limita su anchura máxima
-       para evitar que se extienda demasiado en pantallas grandes. */
+       a 1100 px, igual que en los mapas anteriores. */
     .contenedor {
+        width: 100%;
         max-width: 1100px;
-        margin: auto;
+        margin: 0 auto;
+        box-sizing: border-box;
     }
 
     /* Título principal */
@@ -80,17 +82,24 @@
         margin-bottom: 18px;
     }
 
-    /* CONTENEDOR DEL GRÁFICO */
+    /* CONTENEDOR DEL GRÁFICO
+       Impide que el gráfico sobrepase la anchura
+       establecida para el contenido de la página. */
     .mapa {
         width: 100%;
+        max-width: 1100px;
+        overflow: hidden;
+        box-sizing: border-box;
     }
 
     /* Ajustes del gráfico insertado mediante iframe.
-       Garantiza que ocupe todo el ancho disponible
-       y elimina el borde exterior. */
+       Ocupa únicamente el ancho disponible dentro
+       del contenedor y no debe desbordarlo. */
     .mapa iframe {
-        width: 0;
-        min-width: 100% !important;
+        display: block;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100%;
         border: none;
     }
 
@@ -221,4 +230,3 @@ window.addEventListener("message", function(event) {
 
 </body>
 </html>
-
